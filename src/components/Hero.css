@@ -1,0 +1,121 @@
+/* Hero.css */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  min-height: 800px;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(16, 42, 67, 0.4) 0%, rgba(16, 42, 67, 0.9) 100%);
+  z-index: 2;
+}
+
+.hero-background-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10vw;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  white-space: nowrap;
+  user-select: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.hero-tagline {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--secondary);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.hero-content h1 {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  color: var(--white);
+}
+
+.hero-content .highlight {
+  position: relative;
+}
+
+.hero-content .highlight::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background-color: var(--secondary);
+  opacity: 0.2;
+  z-index: -1;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.hero-actions .btn-primary {
+  background-color: var(--secondary);
+  color: var(--white);
+  padding: 1.2rem 2.8rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+}
+
+.hero-actions .btn-outline {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  padding: 1.2rem 2.8rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+}
+
+.hero-actions .btn-outline:hover {
+  background-color: var(--white);
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    padding: 0 2rem;
+  }
+}

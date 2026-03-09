@@ -1,0 +1,228 @@
+/* Plans.css */
+
+/* ── Section wrapper ── */
+.plans-section {
+  padding: 120px 20px;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ── Header ── */
+.plans-header {
+  margin-bottom: 72px;
+}
+
+.plans-header h2 {
+  font-size: 2.8rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.plans-header p {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ── Grid: 3 equal-width columns, cards stretch to full row height ── */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;     /* all cards same height */
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* ── Card base ── */
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 24px;
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.plan-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* ── Recommended card — keep exact same size, just different colours ── */
+.plan-card.recommended {
+  background: linear-gradient(145deg, #0f2740 0%, #1a3d5c 100%);
+  border-color: transparent;
+  box-shadow: 0 20px 50px rgba(15, 39, 64, 0.3);
+  color: var(--white);
+}
+
+.plan-card.recommended:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(15, 39, 64, 0.38);
+}
+
+/* ── Badge ── */
+.badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--secondary) 0%, #00e5f5 100%);
+  color: #fff;
+  padding: 5px 18px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 188, 212, 0.4);
+}
+
+/* ── Card header block ── */
+.plan-top {
+  margin-bottom: 1.75rem;
+}
+
+.plan-card h3 {
+  font-size: 1.45rem;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+}
+
+.plan-card.recommended h3 {
+  color: #fff;
+}
+
+.plan-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.plan-card.recommended .plan-desc {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Price / staff count ── */
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.plan-card.recommended .amount {
+  color: var(--secondary);
+}
+
+.unit {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan-card.recommended .unit {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Features list ── */
+.plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;           /* pushes the CTA button to the bottom */
+  margin-bottom: 2rem;
+}
+
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.plan-card.recommended .plan-features li {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.check-icon {
+  color: var(--secondary);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.plan-card.recommended .check-icon {
+  color: #5af0ff;
+}
+
+/* ── CTA button ── */
+.plan-cta {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--bg-light);
+  color: var(--primary);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  margin-top: auto;
+}
+
+.plan-cta:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(17, 42, 67, 0.2);
+}
+
+/* recommended card's CTA is teal */
+.plan-cta--light {
+  background: var(--secondary);
+  color: #fff;
+  border-color: var(--secondary);
+  box-shadow: 0 6px 20px rgba(0, 188, 212, 0.35);
+}
+
+.plan-cta--light:hover {
+  background: #00acc1;
+  border-color: #00acc1;
+  box-shadow: 0 10px 28px rgba(0, 188, 212, 0.45);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .plans-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .plans-header h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .plans-section {
+    padding: 80px 16px;
+  }
+}

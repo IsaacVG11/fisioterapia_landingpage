@@ -1,0 +1,247 @@
+/* Navbar.css */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.1rem 0;
+  z-index: 1000;
+  transition: all 0.35s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), var(--shadow-sm);
+  padding: 0.75rem 0;
+}
+
+.navbar-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  background-color: var(--primary);
+  color: var(--secondary);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.logo-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.logo span span {
+  color: var(--secondary);
+}
+
+/* ── Nav links ── */
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  opacity: 0.8;
+  position: relative;
+  padding-bottom: 3px;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--secondary);
+  border-radius: 1px;
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  color: var(--secondary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ── Right side ── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-agendar {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 12px rgba(17, 42, 67, 0.2);
+  white-space: nowrap;
+}
+
+.btn-agendar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(17, 42, 67, 0.3);
+}
+
+/* ── Hamburger (mobile only) ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── On dark background (Hero) ── */
+.navbar:not(.scrolled) .nav-links a {
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 1;
+}
+
+.navbar:not(.scrolled) .nav-links a:hover {
+  color: var(--white);
+}
+
+.navbar:not(.scrolled) .logo {
+  color: var(--white);
+}
+
+.navbar:not(.scrolled) .logo-icon {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar:not(.scrolled) .btn-agendar {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.navbar:not(.scrolled) .hamburger {
+  color: white;
+}
+
+/* ── Mobile responsive ── */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    background: var(--primary);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: -1;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav-links a {
+    font-size: 1.6rem;
+    color: rgba(255, 255, 255, 0.85) !important;
+    opacity: 1 !important;
+  }
+
+  .nav-links a:hover {
+    color: var(--secondary) !important;
+  }
+
+  .navbar.menu-open {
+    background: var(--primary);
+  }
+
+  .navbar.menu-open .logo {
+    color: white;
+    z-index: 10;
+    position: relative;
+  }
+
+  .navbar.menu-open .logo-icon {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .navbar.menu-open .btn-agendar {
+    display: none;
+  }
+
+  .navbar.menu-open .hamburger {
+    color: white;
+    position: relative;
+    z-index: 10;
+  }
+}

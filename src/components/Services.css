@@ -1,0 +1,308 @@
+/* Services.css */
+.services-section {
+  padding: 120px 20px;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.services-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.services-header h2 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.services-header p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* .section-tag is defined globally in index.css */
+
+/* ── Carousel wrapper ── */
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ── Stage: holds all cards, only active/prev/next are visible ── */
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── individual card ── */
+.service-card {
+  position: absolute;
+  width: 360px;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s ease;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+/* active — centre, full size */
+.service-card.card-active {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 3;
+  cursor: default;
+  box-shadow: 0 20px 60px rgba(17, 42, 67, 0.15);
+}
+
+/* next/prev — partially visible on the side */
+.service-card.card-next {
+  transform: translateX(78%) scale(0.85);
+  opacity: 0.45;
+  z-index: 2;
+}
+
+.service-card.card-prev {
+  transform: translateX(-78%) scale(0.85);
+  opacity: 0.45;
+  z-index: 2;
+}
+
+/* completely hidden */
+.service-card.card-hidden {
+  transform: translateX(0) scale(0.7);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Card internals ── */
+.service-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.service-card.card-active:hover .service-image img {
+  transform: scale(1.05);
+}
+
+.service-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(17, 42, 67, 0.8);
+  backdrop-filter: blur(6px);
+  color: var(--secondary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.service-info {
+  padding: 1.75rem;
+}
+
+.service-info h3 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 0.6rem;
+}
+
+.service-info > p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+/* small stat strip */
+.service-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-light);
+  border-radius: 12px;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--secondary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+  transition: gap 0.25s ease;
+}
+
+.service-cta:hover {
+  gap: 10px;
+}
+
+/* ── Controls row ── */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-btn {
+  background: white;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-sm);
+  color: var(--primary);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.nav-btn:hover {
+  background: var(--secondary);
+  color: white;
+  border-color: var(--secondary);
+  box-shadow: 0 4px 12px rgba(0, 188, 212, 0.35);
+  transform: scale(1.08);
+}
+
+/* ── Dots ── */
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(17, 42, 67, 0.15);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    width 0.3s ease,
+    background 0.3s ease,
+    border-radius 0.3s ease;
+}
+
+.dot.active {
+  width: 28px;
+  border-radius: 4px;
+  background: var(--secondary);
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  width: 260px;
+  height: 3px;
+  background: rgba(17, 42, 67, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  border-radius: 2px;
+  animation: progressTick 4.5s linear forwards;
+}
+
+.progress-fill.paused {
+  animation-play-state: paused;
+}
+
+@keyframes progressTick {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .carousel-stage {
+    height: 540px;
+  }
+
+  .service-card {
+    width: 320px;
+  }
+
+  .service-card.card-next {
+    transform: translateX(70%) scale(0.82);
+  }
+  .service-card.card-prev {
+    transform: translateX(-70%) scale(0.82);
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel-stage {
+    height: 520px;
+  }
+
+  .service-card {
+    width: 290px;
+  }
+
+  .service-card.card-next,
+  .service-card.card-prev {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .services-header h2 {
+    font-size: 2rem;
+  }
+}
