@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import "./Services.css";
+import useScrollReveal from "../hooks/useScrollReveal";
 import service1 from "../assets/service1.png";
 import service2 from "../assets/service2.png";
 
@@ -79,9 +80,12 @@ const Services = () => {
     return () => clearInterval(autoplayRef.current);
   }, [isPaused, nextSlide]);
 
+  const headerRef = useScrollReveal({ delay: 0 });
+  const carouselRef = useScrollReveal({ delay: 150 });
+
   return (
     <section className="services-section" id="servicios">
-      <div className="services-header">
+      <div className="services-header reveal-down" ref={headerRef}>
         <span className="section-tag">Lo que ofrecemos</span>
         <h2>Nuestros Servicios</h2>
         <p>
@@ -91,7 +95,8 @@ const Services = () => {
       </div>
 
       <div
-        className="carousel-wrapper"
+        className="carousel-wrapper reveal-scale"
+        ref={carouselRef}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >

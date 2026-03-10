@@ -1,10 +1,13 @@
 import React from "react";
 import "./Contact.css";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const Contact = () => {
+  const cardRef = useScrollReveal({ delay: 0 });
+
   return (
     <section className="contact-section" id="contacto">
-      <div className="contact-card">
+      <div className="contact-card reveal-scale" ref={cardRef}>
         <h2>Solicita tu Presupuesto</h2>
         <p>Cuéntanos sobre tu evento y diseñaremos el plan perfecto.</p>
 

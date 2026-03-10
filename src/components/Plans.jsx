@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import "./Plans.css";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const plans = [
   {
@@ -42,11 +43,64 @@ const plans = [
   },
 ];
 
+/* Card with its own reveal hook */
+const PlanCard = ({ plan, index }) => {
+  const ref = useScrollReveal({ delay: index * 120 });
+
+  return (
+    <div
+      className={`plan-card reveal-up ${plan.recommended ? "recommended" : ""}`}
+      ref={ref}
+    >
+      {plan.recommended && <div className="badge">⭐ RECOMENDADO</div>}
+
+      <div className="plan-top">
+        <h3>{plan.title}</h3>
+        <p className="plan-desc">{plan.desc}</p>
+
+        <div className="plan-price">
+          <span className="amount">{plan.staff}</span>
+          <span className="unit">Fisioterapeutas</span>
+        </div>
+      </div>
+
+      <ul className="plan-features">
+        {plan.features.map((feature, i) => (
+          <li key={i}>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="check-icon"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            {feature}
+          </li>
+        ))}
+      </ul>
+
+      <button
+        className={`plan-cta ${plan.recommended ? "plan-cta--light" : ""}`}
+      >
+        {plan.cta}
+      </button>
+    </div>
+  );
+};
+
 const Plans = () => {
+  const headerRef = useScrollReveal({ delay: 0 });
+
   return (
     <section className="plans-section" id="precios">
-      <div className="plans-header">
-        <span className="section-tag">Planes & Precios</span>
+      <div className="plans-header reveal-down" ref={headerRef}>
+        <span className="section-tag">Planes &amp; Precios</span>
         <h2>Planes para cada Desafío</h2>
         <p>
           Soluciones escalables adaptadas al volumen de atletas y la complejidad
@@ -56,49 +110,7 @@ const Plans = () => {
 
       <div className="plans-grid">
         {plans.map((plan, index) => (
-          <div
-            className={`plan-card ${plan.recommended ? "recommended" : ""}`}
-            key={index}
-          >
-            {plan.recommended && <div className="badge">⭐ RECOMENDADO</div>}
-
-            <div className="plan-top">
-              <h3>{plan.title}</h3>
-              <p className="plan-desc">{plan.desc}</p>
-
-              <div className="plan-price">
-                <span className="amount">{plan.staff}</span>
-                <span className="unit">Fisioterapeutas</span>
-              </div>
-            </div>
-
-            <ul className="plan-features">
-              {plan.features.map((feature, i) => (
-                <li key={i}>
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="check-icon"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  {feature}
-                </li>
-              ))}
-            </ul>
-
-            <button
-              className={`plan-cta ${plan.recommended ? "plan-cta--light" : ""}`}
-            >
-              {plan.cta}
-            </button>
-          </div>
+          <PlanCard key={index} plan={plan} index={index} />
         ))}
       </div>
     </section>

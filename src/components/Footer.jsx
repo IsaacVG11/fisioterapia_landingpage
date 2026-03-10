@@ -1,11 +1,17 @@
 import React from "react";
 import "./Footer.css";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 const Footer = () => {
+  const brandRef = useScrollReveal({ delay: 0 });
+  const col2Ref = useScrollReveal({ delay: 100 });
+  const col3Ref = useScrollReveal({ delay: 200 });
+  const bottomRef = useScrollReveal({ delay: 300 });
+
   return (
     <footer className="footer-section">
       <div className="footer-container">
-        <div className="footer-column brand">
+        <div className="footer-column brand reveal-left" ref={brandRef}>
           <div className="logo white">
             <div className="logo-icon teal">
               <svg
@@ -55,7 +61,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footer-column">
+        <div className="footer-column reveal-up" ref={col2Ref}>
           <h3>Mapa del sitio</h3>
           <ul>
             <li>
@@ -73,7 +79,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="footer-column">
+        <div className="footer-column reveal-right" ref={col3Ref}>
           <h3>Legal</h3>
           <ul>
             <li>
@@ -89,7 +95,7 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="footer-bottom">
+      <div className="footer-bottom reveal-up" ref={bottomRef}>
         <p>
           © 2023 PhysioElite Sports Services. Todos los derechos reservados.
         </p>

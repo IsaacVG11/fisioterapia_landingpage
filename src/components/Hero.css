@@ -1,4 +1,6 @@
 /* Hero.css */
+
+/* ── Section ── */
 .hero-section {
   position: relative;
   height: 100vh;
@@ -10,18 +12,95 @@
   overflow: hidden;
   text-align: center;
   color: var(--white);
+  cursor: none; /* we'll use the custom glow instead */
 }
 
+/* ── Radial overlay ── */
 .hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, rgba(16, 42, 67, 0.4) 0%, rgba(16, 42, 67, 0.9) 100%);
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(16, 42, 67, 0.35) 0%,
+    rgba(16, 42, 67, 0.88) 100%
+  );
   z-index: 2;
+  pointer-events: none;
 }
 
+/* ── Animated gradient orb ── */
+.hero-glow-orb {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 188, 212, 0.18) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.1s linear; /* rAF handles smoothing; CSS gives a fallback */
+  animation: orbPulse 6s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1) translate(-50%, -50%); }
+  50%       { opacity: 1;   transform: scale(1.12) translate(-44%, -44%); }
+}
+
+/* ── Cursor glow ── */
+.hero-cursor-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 188, 212, 0.22) 0%,
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+  animation: glowAppear 0.3s ease forwards;
+}
+
+@keyframes glowAppear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Particles ── */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--secondary);
+  animation: floatParticle linear infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes floatParticle {
+  0%   { transform: translateY(0)   translateX(0)   scale(1);    opacity: inherit; }
+  25%  { transform: translateY(-30px) translateX(15px) scale(1.1); }
+  50%  { transform: translateY(-55px) translateX(-10px) scale(0.9); }
+  75%  { transform: translateY(-30px) translateX(-20px) scale(1.05); }
+  100% { transform: translateY(0)   translateX(0)   scale(1);    opacity: inherit; }
+}
+
+/* ── Background watermark text ── */
 .hero-background-text {
   position: absolute;
   top: 50%;
@@ -33,15 +112,21 @@
   white-space: nowrap;
   user-select: none;
   z-index: 1;
+  pointer-events: none;
 }
 
+/* ── Content block ── */
 .hero-content {
   position: relative;
   z-index: 10;
   max-width: 900px;
   padding: 0 2rem;
+  /* rAF lerp writes inline transform; ensure no CSS transition fights it */
+  transition: none;
+  will-change: transform;
 }
 
+/* ── Tagline ── */
 .hero-tagline {
   font-size: 0.9rem;
   font-weight: 700;
@@ -51,6 +136,7 @@
   margin-bottom: 1.5rem;
 }
 
+/* ── Heading ── */
 .hero-content h1 {
   font-size: 4.5rem;
   line-height: 1.1;
@@ -60,20 +146,23 @@
 
 .hero-content .highlight {
   position: relative;
+  color: var(--secondary);
 }
 
 .hero-content .highlight::after {
   content: '';
   position: absolute;
-  bottom: 8px;
+  bottom: 6px;
   left: 0;
   width: 100%;
-  height: 12px;
+  height: 10px;
   background-color: var(--secondary);
-  opacity: 0.2;
+  opacity: 0.18;
   z-index: -1;
+  border-radius: 4px;
 }
 
+/* ── Body text ── */
 .hero-content p {
   font-size: 1.25rem;
   color: rgba(255, 255, 255, 0.8);
@@ -81,6 +170,7 @@
   line-height: 1.6;
 }
 
+/* ── CTA row ── */
 .hero-actions {
   display: flex;
   gap: 1.5rem;
@@ -93,6 +183,13 @@
   padding: 1.2rem 2.8rem;
   border-radius: 50px;
   font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.hero-actions .btn-primary:hover {
+  background-color: var(--secondary-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 188, 212, 0.45);
 }
 
 .hero-actions .btn-outline {
@@ -102,18 +199,23 @@
   padding: 1.2rem 2.8rem;
   border-radius: 50px;
   font-size: 1.1rem;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
 }
 
 .hero-actions .btn-outline:hover {
   background-color: var(--white);
   color: var(--primary);
+  border-color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(255, 255, 255, 0.15);
 }
 
+/* ── Responsive ── */
 @media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 3rem;
-  }
-  
+  .hero-section { cursor: auto; }
+  .hero-cursor-glow { display: none; }
+  .hero-content h1 { font-size: 3rem; }
   .hero-actions {
     flex-direction: column;
     padding: 0 2rem;

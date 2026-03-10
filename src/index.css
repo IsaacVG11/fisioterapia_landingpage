@@ -161,6 +161,45 @@ section {
   border-color: var(--white);
 }
 
+/* ── Scroll Reveal ── */
+/*
+  Elements start invisible and off-position.
+  When .reveal-visible is added (via IntersectionObserver),
+  the transition plays. Different directions:
+    .reveal-up   – slides up   (default)
+    .reveal-down – slides down
+    .reveal-left – slides from left
+    .reveal-right– slides from right
+    .reveal-scale– scales in
+*/
+
+.reveal-up,
+.reveal-down,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition:
+    opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up    { transform: translateY(40px); }
+.reveal-down  { transform: translateY(-40px); }
+.reveal-left  { transform: translateX(-50px); }
+.reveal-right { transform: translateX(50px); }
+.reveal-scale { transform: scale(0.88); }
+
+.reveal-up.reveal-visible,
+.reveal-down.reveal-visible,
+.reveal-left.reveal-visible,
+.reveal-right.reveal-visible,
+.reveal-scale.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* ── Scrollbar (Chromium) ── */
 ::-webkit-scrollbar {
   width: 8px;
